@@ -1,0 +1,26 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scienze motorie · Prof. Vaio</title><meta name="description" content="Materiali didattici e app di Scienze motorie del prof. Vaio."><meta name="theme-color" content="#171c3a">
+<link rel="icon" href="icona.svg"><link rel="preload" href="font/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="stile.css"></head><body>
+<nav class="barra"><div class="ampio"><b>Prof. Vaio</b><a href="#materiali">Materiali</a><a href="#app">App</a></div></nav>
+<header class="apri"><div class="ampio"><h1>Scienze<br>motorie</h1><p>Consegne, dispense e app per le lezioni, dalla prima alla quinta.</p></div>
+<svg viewBox="0 0 800 400" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+<path d="M-900 400V210H1700V400z" fill="#ff5a36"/><path d="M-900 210H120a190 190 0 0 1 190 190H-900z" fill="#a6e3cb"/><circle cx="596" cy="400" r="190" fill="#ffc629"/><path d="M516 400V290h160v110z" fill="#171c3a"/>
+<g fill="none" stroke="#fff" stroke-width="7"><path d="M-900 210H1700M400 210V400"/><circle cx="596" cy="400" r="190"/><path d="M516 400V290h160v110M120 210a190 190 0 0 1 190 190"/></g>
+<path d="M-40 330C120 40 420 -10 596 236" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 15"/>
+<g class="palla"><circle r="34" fill="#fff"/><path d="M-34 0H34M0-34V34M-24-24a34 34 0 0 1 0 48M24-24a34 34 0 0 0 0 48" fill="none" stroke="#171c3a" stroke-width="4"/></g></svg></header>
+<main><section id="materiali" class="ampio sez"><h2>Materiali didattici</h2><div class="filtro" role="group" aria-label="Filtra per classe"></div><ul class="schede" id="mat"></ul></section>
+<section id="app" class="app"><div class="ampio sez"><h2>App</h2><ul class="schede" id="appl"></ul></div></section>
+<noscript><p class="ampio">Per vedere i materiali attiva JavaScript nel browser.</p></noscript></main>
+<footer><div class="ampio"><p>Matteo Vaio, docente di Scienze motorie. Sito personale, non della scuola.</p></div></footer>
+<script src="arte.js"></script><script src="contenuti.js"></script><script>
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+function scheda(v){const li=el('li'),a=el('a','s'),q=el('span','q');a.href=v.link;q.innerHTML=ARTE[v.arte]||ARTE.campo;if(v.classe)q.append(el('span','n','Classe '+v.classe+'ª'));
+ a.append(q,el('strong','',v.titolo),el('span','d',v.testo));if(v.tipo)a.append(el('small','',v.tipo));li.append(a);
+ if(v.aiuto){const p=el('p','aiuto','Se l’argomento ti tocca da vicino, parlane con un adulto di cui ti fidi o chiama il numero verde SOS Disturbi alimentari, gratuito e anonimo: '),n=el('a','','800 180 969');n.href='tel:800180969';p.append(n);li.append(p)}return li}
+const f=document.querySelector('.filtro'),mat=document.getElementById('mat');
+function mostra(n){[...f.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n));mat.replaceChildren(...MATERIALI.filter(v=>!n||v.classe===n).map(scheda));try{localStorage.setItem('classe',n)}catch{}}
+for(let n=0;n<6;n++){const b=el('button','',n?n+'ª':'Tutte');b.type='button';if(n)b.setAttribute('aria-label','Classe '+n+'ª');b.onclick=()=>mostra(n);f.append(b)}
+document.getElementById('appl').append(...APP.map(scheda));
+let k=0;try{k=+localStorage.getItem('classe')||0}catch{}
+const h=location.hash.match(/^#classe-([1-5])$/);mostra(h?+h[1]:k);if(h)document.getElementById('materiali').scrollIntoView();
+</script></body></html>
